@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Minha Web Amiga ✨</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    min-height:100vh;
+    background:linear-gradient(135deg,#ffd6ec,#ffe9f6,#fff);
+    font-family:'Segoe UI',sans-serif;
+    overflow-x:hidden;
+}
+
+.estrelas{
+    position:fixed;
+    width:100%;
+    height:100%;
+    top:0;
+    left:0;
+    pointer-events:none;
+}
+
+.estrela{
+    position:absolute;
+    color:white;
+    animation:brilhar 3s infinite;
+}
+
+@keyframes brilhar{
+    0%,100%{opacity:.2;}
+    50%{opacity:1;}
+}
+
+.container{
+    max-width:800px;
+    margin:40px auto;
+    padding:20px;
+}
+
+.carta{
+    background:rgba(255,255,255,.85);
+    backdrop-filter:blur(10px);
+    border-radius:25px;
+    padding:40px;
+    box-shadow:0 10px 30px rgba(0,0,0,.1);
+}
+
+h1{
+    text-align:center;
+    color:#ff5ea8;
+    margin-bottom:20px;
+}
+
+p{
+    font-size:1.1rem;
+    line-height:1.8;
+    color:#444;
+    margin-bottom:15px;
+}
+
+.assinatura{
+    text-align:right;
+    margin-top:25px;
+    color:#ff5ea8;
+    font-weight:bold;
+}
+
+.botao{
+    display:block;
+    margin:30px auto 0;
+    padding:15px 30px;
+    border:none;
+    border-radius:50px;
+    background:#ff5ea8;
+    color:white;
+    font-size:1rem;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.botao:hover{
+    transform:scale(1.05);
+}
+
+.mensagem{
+    text-align:center;
+    margin-top:20px;
+    color:#ff5ea8;
+    font-weight:bold;
+    display:none;
+}
+</style>
+</head>
+<body>
+
+<div class="estrelas" id="estrelas"></div>
+
+<div class="container">
+    <div class="carta">
+        <h1>✨ Para Minha Web Amiga ✨</h1>
+
+        <p>
+            Oi! Eu fiz esse cantinho só pra você.
+        </p>
+
+        <p>
+            Mesmo pela internet, você se tornou uma pessoa muito especial.
+            Cada conversa, cada risada e cada momento compartilhado fazem meus dias ficarem mais leves.
+        </p>
+
+        <p>
+            Sei o quanto você gosta da Madoka e de todo esse universo mágico,
+            então quis criar algo com uma vibe parecida: suave, brilhante e cheio de carinho.
+        </p>
+
+        <p>
+            Obrigado por ser essa amiga incrível. Espero que a nossa amizade continue por muito tempo e que você nunca esqueça o quanto é importante.
+        </p>
+
+        <div class="assinatura">
+            Com carinho, Kevin 💖
+        </div>
+
+        <button class="botao" onclick="mostrarMensagem()">
+            Abrir Mensagem Especial
+        </button>
+
+        <div class="mensagem" id="mensagem">
+            🌸 Você é uma amiga incrível e merece toda a felicidade do mundo! 🌸
+        </div>
+    </div>
+</div>
+
+<script>
+const estrelas = document.getElementById('estrelas');
+
+for(let i=0;i<60;i++){
+    const estrela=document.createElement('div');
+    estrela.className='estrela';
+    estrela.innerHTML='✦';
+    estrela.style.left=Math.random()*100+'%';
+    estrela.style.top=Math.random()*100+'%';
+    estrela.style.fontSize=(Math.random()*15+8)+'px';
+    estrela.style.animationDelay=Math.random()*3+'s';
+    estrelas.appendChild(estrela);
+}
+
+function mostrarMensagem(){
+    document.getElementById('mensagem').style.display='block';
+}
+</script>
+
+</body>
+</html>
